@@ -875,3 +875,21 @@ html { overflow-x: clip; }
 .stack-on main > .is-card.is-covered { visibility: hidden; }
 
 
+
+/* ---------- Nov 2026: agencia (Conqr), producto digital y clubes ---------- */
+/* Mosaico con proporción fija: la miniatura recorta, el visor muestra la imagen completa */
+.tile--fit { aspect-ratio: var(--ar, 1); }
+.tile--fit img { height: 100%; object-fit: cover; object-position: var(--op, 50% 50%); }
+.sys__note { margin: -6px 0 16px; font-size: var(--fs-sm); color: var(--text-2); max-width: 60ch; }
+/* Pantallas de teléfono: cuatro en fila en escritorio, dos en móvil */
+.sys__grid--phones { grid-template-columns: repeat(2, 1fr); align-items: start; }
+.sys__grid--phones .tile:first-child { grid-column: auto; grid-row: auto; }
+.sys__grid--phones .tile { aspect-ratio: 780 / 1688; }
+.sys__grid--phones .tile img { height: 100%; object-fit: cover; object-position: top; }
+.sys__grid--phones .tile.tile--wide { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+@media (min-width: 900px) { .sys__grid--phones { grid-template-columns: repeat(4, 1fr); } }
+/* Reel horizontal dentro de un capítulo */
+.chap-reel { position: relative; margin-bottom: 10px; background: var(--bg-3); }
+.chap-reel video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.chap-reel figcaption { margin-top: 8px; font-size: var(--fs-sm); color: var(--text-2); }
+@media (min-width: 700px) { .case-cards--2x2 { grid-template-columns: repeat(2, 1fr); } }
