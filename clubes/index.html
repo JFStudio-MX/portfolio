@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JF Studio · Diseño para clubes</title>
+<meta name="description" content="Diseño para clubes de EA FC: matchday, resultados, campeones, fichajes y cartas. Más HQ · Clubs, la app para operar tu club.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="canonical" href="https://jfstudio-mx.github.io/portfolio/clubes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JF Studio · Diseño para clubes">
+<meta property="og:description" content="Matchday, resultados, campeones, fichajes y cartas para tu club de EA FC. Cotiza por WhatsApp.">
+<meta property="og:url" content="https://jfstudio-mx.github.io/portfolio/clubes/">
+<meta property="og:image" content="https://jfstudio-mx.github.io/portfolio/clubes/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<style>
+/* VOICE: transmisión de partido grande: seguro, rápido, con hambre de ganar.
+   IDEA: la previa de un matchday en TV: intro con luces de estadio y luego segmentos numerados, como un programa deportivo.
+   PICTURE: estadio nocturno con niebla roja y un abanico de piezas reales saliendo de la luz (como abrir un sobre de cartas).
+   COLOUR and TYPE: negro JF #0B0B0D, blanco #F3F4F6, rojo señal #FF3B2F; Archivo expandido 900 en títulos, Archivo normal en texto.
+   LAYOUT: héroe a pantalla completa, franja de clubes, reel, 7 segmentos con galería deslizable, la app, el fichaje y el cotizador al final. */
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-var.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { color-scheme: dark; --bg: #0B0B0D; --bg2: #131317; --bg3: #1C1C22; --line: #2A2A31; --ink: #F3F4F6; --ink2: #A3A6AE; --red: #FF3B2F; --pad: max(5vw, 18px); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Archivo", system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.035em; line-height: .9; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(44px, 7.6vw, 112px); }
+h2 { font-size: clamp(34px, 5vw, 68px); }
+h3 { font-size: 22px; letter-spacing: -.01em; line-height: 1.1; }
+p { margin: 0; text-wrap: pretty; }
+.dot { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--red); margin-left: .03em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+.band { padding: clamp(56px, 8vw, 112px) 0; position: relative; }
+.alt { background: var(--bg2); }
+.tag { display: inline-flex; font-weight: 800; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-stretch: 110%; }
+.tag b { background: var(--red); color: #0B0B0D; padding: 7px 10px; }
+.tag span { background: rgba(20,20,24,.9); border: 1px solid rgba(243,244,246,.16); border-left: 0; padding: 6px 12px; }
+.lead { font-size: clamp(17px, 1.6vw, 20px); color: #d9dbe0; max-width: 58ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 8px; font-weight: 800; font-size: 17px; text-decoration: none; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); cursor: pointer; font-family: inherit; white-space: nowrap; }
+.btn.red { background: var(--red); border-color: var(--red); color: #0B0B0D; }
+.btn svg { width: 22px; height: 22px; fill: currentColor; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* Navegación */
+.nav { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--pad); background: linear-gradient(180deg, rgba(11,11,13,.85), rgba(11,11,13,0)); transition: opacity .5s; }
+.mark { display: inline-flex; align-items: baseline; gap: 9px; font-weight: 900; font-stretch: 125%; font-size: 26px; letter-spacing: -.04em; text-decoration: none; }
+.mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: inline-block; }
+.mark small { font-size: 11px; font-weight: 700; letter-spacing: .3em; color: var(--ink2); font-stretch: 100%; }
+.nav.solid { background: rgba(11,11,13,.94); border-bottom: 1px solid var(--line); }
+.nav nav { display: flex; gap: 22px; font-weight: 650; font-size: 15px; }
+.nav nav a { text-decoration: none; color: var(--ink2); }
+.nav nav a:hover { color: var(--ink); }
+.nav .btn { min-height: 42px; font-size: 15px; padding: 0 16px; }
+
+/* Héroe + intro */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; padding: 120px 0 clamp(40px, 7vh, 80px); }
+.stad { position: absolute; inset: 0; z-index: 0; }
+.stad img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: brightness(.82) saturate(1.1); transform: scale(1.04); transition: transform 7s ease-out, opacity 1.2s; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(11,11,13,.35) 0%, rgba(11,11,13,0) 30%, rgba(11,11,13,.55) 62%, #0B0B0D 100%); }
+.glow { position: absolute; z-index: 1; left: 50%; top: 34%; width: min(1100px, 150vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,240,235,.5), rgba(255,59,47,.32) 35%, rgba(255,59,47,0) 72%); pointer-events: none; }
+.blend { position: absolute; mix-blend-mode: screen; pointer-events: none; -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); }
+.fan { position: absolute; z-index: 3; left: 50%; top: 33%; width: 0; height: 0; }
+.fan img { position: absolute; max-width: none; width: var(--s); height: var(--s); left: calc(var(--s) / -2); top: calc(var(--s) / -2); object-fit: cover; border-radius: 8px; box-shadow: 0 40px 70px -18px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.12); transform-origin: 50% 230%; transition: transform .9s cubic-bezier(.2,1.2,.3,1), opacity .5s; }
+.fan { --s: clamp(130px, 27vw, 300px); }
+.hcopy { position: relative; z-index: 5; transition: opacity .7s, transform .7s; }
+.hcopy .lead { margin-top: 22px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.proof { margin-top: 26px; font-size: 14px; color: var(--ink2); max-width: 70ch; }
+.proof b { color: var(--ink); }
+.again { position: absolute; z-index: 6; right: var(--pad); bottom: 22px; background: none; border: 0; color: var(--ink2); font: 600 13px "Archivo", sans-serif; cursor: pointer; text-decoration: underline; min-height: 44px; }
+#intro { position: absolute; inset: 0; z-index: 8; display: none; pointer-events: none; }
+.intro #intro { display: block; }
+.iw { position: absolute; left: var(--pad); right: var(--pad); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.045em; line-height: .9; font-size: clamp(46px, 11.5vw, 170px); opacity: 0; transform: scale(1.18); transform-origin: left center; transition: opacity .18s, transform .35s cubic-bezier(.2,1,.3,1); white-space: nowrap; }
+.iw.on { opacity: 1; transform: none; }
+.iw.red { color: var(--red); }
+#flash { position: absolute; inset: 0; z-index: 9; background: #fff; opacity: 0; pointer-events: none; transition: opacity .35s; mix-blend-mode: screen; }
+#skip { position: absolute; z-index: 10; right: var(--pad); top: 84px; display: none; pointer-events: auto; }
+.intro #skip { display: inline-flex; }
+.intro .nav, .intro .hcopy, .intro .again, .intro .mcta, body:not(.past) .mcta { opacity: 0; pointer-events: none; }
+.intro .hcopy { transform: translateY(30px); }
+.nofan .fan img { opacity: 0; transform: translateY(70vh) rotate(0deg) scale(.6) !important; }
+.intro .stad img { transform: scale(1.18); }
+
+/* Franja de clubes */
+.clubs { background: var(--red); color: #0B0B0D; overflow: hidden; white-space: nowrap; padding: 16px 0; }
+.clubs div { display: inline-flex; gap: 40px; padding-right: 40px; font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(22px, 3vw, 34px); letter-spacing: -.02em; animation: mq 28s linear infinite; }
+.clubs i { width: 12px; height: 12px; border-radius: 50%; background: #0B0B0D; align-self: center; }
+@keyframes mq { to { transform: translateX(-100%); } }
+
+/* Reel */
+.reel { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.reel video { width: 100%; border-radius: 12px; background: #000; box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255,255,255,.08); }
+.reel .v916 { max-width: 380px; justify-self: center; }
+
+/* Segmentos */
+.seg-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; margin-bottom: 30px; }
+.seg-head h2 { margin-top: 18px; }
+.inc { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.inc li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; color: #d9dbe0; }
+.gal { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 4px var(--pad) 16px; margin: 0 calc(var(--pad) * -1); scrollbar-color: var(--line) transparent; }
+.gal button { flex: none; scroll-snap-align: start; padding: 0; border: 0; background: var(--bg3); border-radius: 10px; overflow: hidden; cursor: zoom-in; position: relative; box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
+.gal img { height: clamp(220px, 30vw, 340px); width: auto; }
+.gal .who { position: absolute; left: 8px; bottom: 8px; background: rgba(11,11,13,.85); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; }
+.galnav { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+.galnav button { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); font-size: 18px; cursor: pointer; }
+.logo-tile { height: clamp(220px, 30vw, 340px); aspect-ratio: 1; display: grid; place-items: center; background: #0d0d0f; }
+.logo-tile img { width: 62%; height: auto; }
+.vids { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 18px; }
+.vids video { width: 100%; border-radius: 10px; background: #000; }
+
+/* App */
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.feat { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+.feat li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: #d9dbe0; }
+.feat li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-top: 8px; }
+.phones { position: relative; height: clamp(420px, 52vw, 620px); }
+.phone { position: absolute; width: clamp(180px, 22vw, 270px); aspect-ratio: 780 / 1688; border-radius: 40px; padding: 9px; background: linear-gradient(150deg, #3a3a42, #0d0d10 42%, #24242a); box-shadow: 0 50px 100px -30px #000, inset 0 0 0 1.5px rgba(255,255,255,.16); }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 32px; }
+
+/* Fichaje */
+.fich { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.fut { position: relative; width: clamp(260px, 30vw, 380px); aspect-ratio: 5 / 7; filter: drop-shadow(0 40px 50px rgba(0,0,0,.8)) drop-shadow(0 0 40px rgba(255,59,47,.35)); container-type: inline-size; }
+.fut .sh { position: absolute; inset: 0; clip-path: polygon(12% 0, 88% 0, 100% 7%, 100% 86%, 50% 100%, 0 86%, 0 7%); }
+.fut .edge { background: linear-gradient(160deg, #ffd9d4 0%, #ff3b2f 22%, #6d0d08 55%, #ff6a5c 78%, #2a0402 100%); }
+.fut .face { inset: 1.4%; background: radial-gradient(120% 70% at 50% 18%, #3a0d0a 0%, #160607 45%, #0b0b0d 75%); overflow: hidden; }
+.fut .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; opacity: .55; }
+.fut .o { position: absolute; font-weight: 900; font-stretch: 125%; line-height: .9; letter-spacing: -.04em; }
+.fut .st { position: absolute; left: 17%; top: 67%; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5cqw 9cqw; font-size: 6.6cqw; font-weight: 900; font-stretch: 125%; }
+.fut .st span { font-size: 4.2cqw; color: rgba(243,244,246,.7); letter-spacing: .08em; margin-left: 2.4cqw; font-stretch: 100%; }
+.legend { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 18px; font-size: 14px; color: var(--ink2); }
+.legend b { color: var(--ink); font-stretch: 125%; }
+
+/* Proceso */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 34px; }
+.steps div { border-top: 3px solid var(--red); padding-top: 16px; }
+.steps b { font-weight: 900; font-stretch: 125%; font-size: 40px; color: var(--red); line-height: 1; display: block; margin-bottom: 10px; }
+.steps p { color: var(--ink2); margin-top: 6px; }
+
+/* Cotizador */
+.quote { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+form { display: grid; gap: 18px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: grid; gap: 7px; font-size: 14px; font-weight: 650; color: #d9dbe0; }
+input, select, textarea { font: 16px "Archivo", sans-serif; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-height: 48px; width: 100%; }
+textarea { min-height: 90px; resize: vertical; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 0; }
+legend { font-size: 14px; font-weight: 650; padding: 0 6px; color: #d9dbe0; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.checks label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-weight: 600; background: var(--bg); }
+.checks input { width: 20px; height: 20px; min-height: 0; accent-color: var(--red); }
+.checks label:has(input:checked) { border-color: var(--red); background: rgba(255,59,47,.08); }
+.preview { position: sticky; top: 90px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.bubble { background: #005c4b; color: #e9edef; border-radius: 14px 14px 4px 14px; padding: 14px 16px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; margin: 14px 0 18px; }
+.preview .btn { width: 100%; }
+.num { margin-top: 12px; font-size: 14px; color: var(--ink2); text-align: center; }
+
+footer { padding: 40px 0 110px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+.mcta { display: none; }
+
+/* Visor */
+.lb { position: fixed; inset: 0; z-index: 60; background: rgba(6,6,8,.94); display: none; align-items: center; justify-content: center; padding: 60px 64px; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+.lb button { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); font-size: 20px; cursor: pointer; }
+.lb .x { top: 14px; right: 14px; } .lb .p { left: 10px; top: 50%; } .lb .n { right: 10px; top: 50%; }
+.lb p { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: var(--ink2); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .nav nav { display: none; }
+  .hero, .fan { --s: 34vw; }
+  .hero { align-items: start; padding-top: calc(110px + var(--s) * 1.75); }
+  .fan { top: calc(70px + var(--s) * .72); }
+  .phones { height: 92vw; }
+  .phone { width: 40vw; border-radius: 26px; padding: 6px; }
+  .phone img { border-radius: 21px; }
+  .reel, .seg-head, .app, .fich, .quote { grid-template-columns: 1fr; }
+  .fich .fut { justify-self: center; }
+  .steps { grid-template-columns: 1fr; }
+  .row2 { grid-template-columns: 1fr; }
+  .vids { grid-template-columns: 1fr; }
+  .vids video { max-width: 320px; }
+  .preview { position: static; }
+  .mcta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 45; transition: opacity .5s; box-shadow: 0 12px 30px -8px rgba(0,0,0,.8); }
+  .lb { padding: 64px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .clubs div { animation: none; } html { scroll-behavior: auto; } .fan img, .stad img, .hcopy, .iw { transition: none; } }
+</style>
+</head>
+<body class="intro nofan">
+
+<header class="nav">
+  <a class="mark" href="#inicio" aria-label="JF Studio, inicio">JF<i></i><small>STUDIO</small></a>
+  <nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#video">Video</a><a href="#app">App</a><a href="#cotizar">Cotizar</a></nav>
+  <a class="btn red" href="#cotizar">Cotizar</a>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="stad"><picture><source media="(min-width: 861px)" srcset="img/gen/estadio_h_27.jpg"><img src="img/gen/estadio_v_27.jpg" alt=""></picture></div>
+  <div class="glow"></div>
+  <img class="blend" src="img/gen/destellos_3.jpg" alt="" style="z-index:2;left:-10%;width:120%;top:16%;opacity:.7">
+  <img class="blend" src="img/gen/humo_rojo_5.jpg" alt="" style="z-index:3;left:-18%;width:min(760px,90vw);bottom:-8%;opacity:.45;transform:rotate(20deg)">
+  <div class="fan" id="fan" aria-hidden="true"></div>
+  <div id="intro" aria-hidden="true">
+    <div class="iw" id="w1" style="top:24%">Tu club</div>
+    <div class="iw" id="w2" style="top:calc(24% + .9em)">juega</div>
+    <div class="iw" id="w3" style="top:calc(24% + 1.8em)">como pro<span class="dot"></span></div>
+    <div class="iw" id="w4" style="top:30%">¿Y se ve</div>
+    <div class="iw red" id="w5" style="top:calc(30% + .9em)">como pro?</div>
+    <div id="flash"></div>
+  </div>
+  <button class="btn" id="skip" type="button">Saltar intro</button>
+  <div class="wrap hcopy">
+    <span class="tag"><b>JF</b><span>Diseño para clubes de EA SPORTS FC</span></span>
+    <h1 style="margin-top:22px">Tu club, a nivel de Primera<span class="dot"></span></h1>
+    <p class="lead">Matchdays, resultados, campeones, cartas, marca completa, videos y la app del club. Todo con la misma identidad, hecho por la misma mano.</p>
+    <div class="ctas">
+      <a class="btn red" href="#cotizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Cotizar mi club</a>
+      <a class="btn" href="#trabajos">Ver trabajos</a>
+    </div>
+    <p class="proof">Más de <b>140 piezas publicadas</b> para <b>GMZ League</b>, <b>VIP Team</b>, <b>IESA Chile</b>, <b>Ñublense Esports</b> y <b>Odyssey Esports</b>.</p>
+  </div>
+  <button class="again" id="again" type="button">Ver intro otra vez</button>
+</section>
+
+<div class="clubs" aria-label="Clubes y ligas"><div id="mq"></div></div>
+
+<section class="band" id="video"><div class="wrap reel">
+  <div>
+    <span class="tag"><b>▶</b><span>El reel</span></span>
+    <h2 style="margin-top:18px">30 segundos de lo que hacemos<span class="dot"></span></h2>
+    <p class="lead" style="margin-top:18px">Así se ve tu club cuando todo tiene la misma línea: del matchday al campeón, y la app que lo junta todo.</p>
+  </div>
+  <video id="reel" muted playsinline loop controls preload="metadata" poster="img/w/matchday__nub_004.jpg"></video>
+</div></section>
+
+<div id="trabajos"></div>
+<div id="segs"></div>
+
+<section class="band alt" id="app"><div class="wrap app">
+  <div>
+    <span class="tag"><b>08</b><span>HQ · Clubs</span></span>
+    <h2 style="margin-top:18px">La app de tu club<span class="dot"></span></h2>
+    <p class="lead" style="margin-top:18px">Hecha para Odyssey Esports y lista para el tuyo, con tu escudo y tus colores.</p>
+    <ul class="feat">
+      <li>Los jugadores confirman en un toque; el DT ve quién está y si hay portero.</li>
+      <li>Convocatoria con capitán, penales y reservas.</li>
+      <li>Estadísticas de EA, Player of the Match y votaciones automáticas.</li>
+      <li>Imágenes del XI, del resultado y del equipo de la semana, listas para el grupo.</li>
+      <li>Plan gratis para empezar; precio de fundador para los primeros 10 clubes.</li>
+    </ul>
+    <div class="ctas"><a class="btn red" href="https://hq-clubs.vercel.app">Ver la app</a><a class="btn" href="#cotizar">Quiero la de mi club</a></div>
+  </div>
+  <div class="phones" aria-label="Pantallas de la app">
+    <div class="phone" style="left:4%;top:6%;transform:rotate(-5deg);z-index:2"><img src="img/app/m-semana.webp" alt="Pantalla de jugador de la semana" loading="lazy"></div>
+    <div class="phone" style="left:34%;top:0;z-index:3"><img src="img/app/m-hoy.webp" alt="Pantalla de inicio de la app" loading="lazy"></div>
+    <div class="phone" style="left:62%;top:8%;transform:rotate(6deg);z-index:1"><img src="img/app/m-trofeos.webp" alt="Sala de trofeos" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap fich">
+  <div>
+    <span class="tag"><b>●</b><span>Mercado de fichajes</span></span>
+    <h2 style="margin-top:18px">Ficha a tu diseñador<span class="dot"></span></h2>
+    <p class="lead" style="margin-top:18px">Un solo diseñador para toda la temporada: la misma línea en cada partido, cada resultado y cada título. Contrato por pieza, por paquete o por temporada.</p>
+    <div class="legend"><div><b>MAR</b> marca</div><div><b>MDY</b> matchday</div><div><b>RES</b> resultados</div><div><b>CAR</b> cartas</div><div><b>ANI</b> animación</div><div><b>APP</b> app del club</div></div>
+  </div>
+  <div class="fut" aria-label="Carta de JF Studio: 99 de media">
+    <div class="sh edge"></div>
+    <div class="sh face"><img src="img/gen/humo_rojo_19.jpg" alt=""></div>
+    <div class="o" style="left:10%;top:10%;font-size:22cqw">99</div>
+    <div class="o" style="left:10.5%;top:25%;font-size:7.6cqw;letter-spacing:.02em">DIS</div>
+    <div class="o" style="left:10.8%;top:32.4%;width:9cqw;height:.6cqw;background:var(--red)"></div>
+    <div class="o" style="left:10.2%;top:35%;font-size:3.2cqw;letter-spacing:.2em;font-weight:700;color:rgba(243,244,246,.75)">LATAM</div>
+    <div class="o" style="right:11%;top:22%;font-size:27cqw">JF<span class="dot" style="width:.3em;height:.3em"></span></div>
+    <div class="o" style="left:0;right:0;top:55%;text-align:center;font-size:8.8cqw;letter-spacing:.06em">JF STUDIO</div>
+    <div class="st"><div>99<span>MAR</span></div><div>97<span>MDY</span></div><div>96<span>RES</span></div><div>98<span>CAR</span></div><div>95<span>ANI</span></div><div>99<span>APP</span></div></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <span class="tag"><b>JF</b><span>Cómo trabajamos</span></span>
+  <h2 style="margin-top:18px">Así de fácil<span class="dot"></span></h2>
+  <div class="steps">
+    <div><b>1</b><h3>Escríbenos</h3><p>Cuéntanos de tu club o tu liga y qué necesitas. Con el cotizador de abajo el mensaje se arma solo.</p></div>
+    <div><b>2</b><h3>Propuesta el mismo día</h3><p>Te mandamos opciones por pieza, por paquete o por temporada, con tiempos de entrega.</p></div>
+    <div><b>3</b><h3>A jugar</h3><p>Recibes tus piezas listas para publicar y, si quieres, plantillas editables para toda la temporada.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="cotizar"><div class="wrap quote">
+  <div>
+    <span class="tag"><b>WA</b><span>Cotiza sin compromiso</span></span>
+    <h2 style="margin-top:18px">Armemos tu club<span class="dot"></span></h2>
+    <p class="lead" style="margin:18px 0 28px">Marca lo que te interesa y te llevamos a WhatsApp con el mensaje listo.</p>
+    <form id="q">
+      <div class="row2">
+        <label>Nombre del club o liga<input id="club" autocomplete="organization" placeholder="Ej. Lobos FC"></label>
+        <label>Tu nombre<input id="name" autocomplete="name" placeholder="Ej. Carlos"></label>
+      </div>
+      <div class="row2">
+        <label>País<select id="pais"><option>México</option><option>Chile</option><option>Argentina</option><option>Colombia</option><option>Perú</option><option>Otro país</option></select></label>
+        <label>¿Para cuándo?<select id="when"><option>Lo antes posible</option><option>Esta semana</option><option>Para la próxima temporada</option><option>Solo quiero conocer precios</option></select></label>
+      </div>
+      <fieldset><legend>¿Qué necesitas?</legend><div class="checks" id="svc"></div></fieldset>
+      <label>Algo más (opcional)<textarea id="more" placeholder="Colores, liga en la que juegan, ideas…"></textarea></label>
+    </form>
+  </div>
+  <aside class="preview" aria-live="polite">
+    <b>Tu mensaje</b>
+    <div class="bubble" id="msg"></div>
+    <a class="btn red" id="send" href="#">Mandar por WhatsApp</a>
+    <p class="num">WhatsApp +52 55 2713 0635</p>
+  </aside>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="mark">JF<i></i><small>STUDIO</small></span>
+  <span>Diseño para clubes y ligas de EA SPORTS FC · WhatsApp +52 55 2713 0635</span>
+  <span>EA SPORTS FC es marca de Electronic Arts. JF Studio no está afiliado a EA.</span>
+</div></footer>
+
+<a class="btn red mcta" href="#cotizar">Cotizar mi club</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Trabajo ampliado">
+  <img id="lbimg" alt="">
+  <p id="lbcap"></p>
+  <button class="x" type="button" aria-label="Cerrar">✕</button>
+  <button class="p" type="button" aria-label="Anterior">←</button>
+  <button class="n" type="button" aria-label="Siguiente">→</button>
+</div>
+
+<script>
+{
+const DATA = {"gal":{"matchday":["matchday__nub_004","matchday__vip_016","matchday__gmz_002","matchday__vip_030","matchday__nub_009","matchday__vip_011","matchday__gmz_029","matchday__nub_005","matchday__vip_015","matchday__gmz_102","matchday__vip_037","matchday__nub_019","matchday__gmz_040","matchday__vip_012","matchday__gmz_012"],"resultados":["resultados__vip_025","resultados__vip_028","resultados__iesa_002","resultados__vip_033","resultados__vip_029","resultados__vip_031","resultados__vip_036","resultados__gmz_123","resultados__app_resultado"],"campeones":["campeones__nub_003","campeones__gmz_065","campeones__vip_010","campeones__iesa_003","campeones__nub_013","campeones__gmz_081","campeones__iesa_001","campeones__vip_013","campeones__gmz_011","campeones__nub_002","campeones__gmz_138","campeones__iesa_000","campeones__gmz_004","campeones__gmz_025"],"plantillas":["cartas__app_trofeos","cartas__app_totw","plantillas__app_xi","plantillas__vip_024","plantillas__vip_038","plantillas__gmz_101","plantillas__vip_006","plantillas__iesa_012","cartas__app_mes"],"torneos":["torneos__gmz_013","torneos__iesa_004","torneos__gmz_112","torneos__iesa_017","torneos__gmz_020","torneos__gmz_022","torneos__iesa_005","torneos__gmz_095","torneos__gmz_023","torneos__iesa_009","torneos__gmz_007","torneos__gmz_054","torneos__gmz_113","torneos__gmz_008"],"marca":["identidad__gmz_028","identidad__gmz_114","identidad__gmz_124","identidad__gmz_127","identidad__iesa_008","identidad__iesa_018","identidad__gmz_000","identidad__gmz_140","identidad__gmz_024","identidad__nub_022","identidad__gmz_033","identidad__gmz_059","identidad__gmz_142"],"animacion":["identidad__gmz_058","animacion__gmz_130","animacion__gmz_141","animacion__vip_018","animacion__iesa_003","animacion__iesa_000"]},"fan":["campeones__nub_003","matchday__vip_030","matchday__nub_004","matchday__vip_016","campeones__gmz_065"],"size":{"animacion__gmz_130":[506,900],"animacion__gmz_141":[506,900],"animacion__iesa_000":[720,405],"animacion__iesa_003":[720,405],"animacion__vip_018":[720,406],"campeones__gmz_004":[900,900],"campeones__gmz_011":[900,900],"campeones__gmz_025":[900,506],"campeones__gmz_065":[900,900],"campeones__gmz_081":[900,563],"campeones__gmz_138":[900,900],"campeones__iesa_000":[720,405],"campeones__iesa_001":[720,405],"campeones__iesa_003":[720,405],"campeones__nub_002":[900,900],"campeones__nub_003":[900,900],"campeones__nub_013":[900,900],"campeones__vip_010":[720,900],"campeones__vip_013":[720,900],"cartas__app_mes":[604,180],"cartas__app_totw":[720,900],"cartas__app_trofeos":[780,780],"identidad__gmz_000":[900,900],"identidad__gmz_024":[900,900],"identidad__gmz_028":[900,900],"identidad__gmz_033":[900,900],"identidad__gmz_058":[506,900],"identidad__gmz_059":[900,900],"identidad__gmz_114":[720,900],"identidad__gmz_124":[720,900],"identidad__gmz_127":[720,900],"identidad__gmz_140":[900,900],"identidad__gmz_142":[900,900],"identidad__iesa_008":[720,900],"identidad__iesa_018":[720,405],"identidad__nub_022":[720,900],"matchday__gmz_002":[900,900],"matchday__gmz_012":[900,900],"matchday__gmz_029":[900,900],"matchday__gmz_040":[900,900],"matchday__gmz_102":[900,900],"matchday__nub_004":[900,900],"matchday__nub_005":[900,900],"matchday__nub_009":[900,900],"matchday__nub_019":[900,900],"matchday__vip_011":[720,900],"matchday__vip_012":[720,900],"matchday__vip_015":[720,900],"matchday__vip_016":[720,900],"matchday__vip_030":[900,900],"matchday__vip_037":[900,900],"plantillas__app_xi":[720,900],"plantillas__gmz_101":[900,900],"plantillas__iesa_012":[720,405],"plantillas__vip_006":[900,900],"plantillas__vip_024":[900,507],"plantillas__vip_038":[900,900],"resultados__app_resultado":[720,900],"resultados__gmz_123":[720,900],"resultados__iesa_002":[720,900],"resultados__vip_025":[900,900],"resultados__vip_028":[900,900],"resultados__vip_029":[900,900],"resultados__vip_031":[900,900],"resultados__vip_033":[900,900],"resultados__vip_036":[900,900],"torneos__gmz_007":[900,900],"torneos__gmz_008":[900,900],"torneos__gmz_013":[900,900],"torneos__gmz_020":[900,900],"torneos__gmz_022":[900,900],"torneos__gmz_023":[900,900],"torneos__gmz_054":[899,899],"torneos__gmz_095":[900,563],"torneos__gmz_112":[608,608],"torneos__gmz_113":[720,900],"torneos__iesa_004":[720,900],"torneos__iesa_005":[720,900],"torneos__iesa_009":[720,900],"torneos__iesa_017":[720,405]}};
+const WA = '525527130635';
+const WHO = { nub: 'Ñublense Esports', vip: 'VIP Team', gmz: 'GMZ League', iesa: 'IESA Chile', app: 'HQ · Clubs' };
+const SEGS = [
+  ['matchday', '01', 'Matchday', 'Cada partido, una final', 'Rival, hora, competencia y tus jugadores. Listo para el grupo y las redes antes de que ruede el balón.', ['Feed y estados', 'Con foto del jugador o del escudo', 'Plantilla editable']],
+  ['resultados', '02', 'Resultados', 'El marcador, con estilo', 'Victoria, empate o derrota: el resultado sale el mismo día con la cara de tu club.', ['Marcador por partido', 'Resumen de jornada', 'Goleadores y figuras']],
+  ['campeones', '03', 'Campeones', 'Ganar se presume', 'Títulos, ascensos y premios de temporada con piezas a la altura del trofeo. También en video.', ['Campeón y subcampeón', 'Plantel campeón', 'Animación de campeón']],
+  ['plantillas', '04', 'Cartas y plantillas', 'Tus jugadores, como pros', 'Cartas de premios, equipo de la semana, XI titular y presentación de plantilla.', ['Cartas tipo Ultimate', 'Equipo de la semana', 'XI titular', 'Plantel oficial']],
+  ['torneos', '05', 'Ligas y torneos', 'Tablas, fixture y brackets', 'Para ligas y clubes que organizan torneos: grupos, posiciones, fases finales y sorteos, toda la temporada con la misma línea.', ['Identidad del torneo', 'Fixture y tablas semanales', 'Brackets y sorteos', 'Mejores jugadores']],
+  ['marca', '06', 'Marca completa', 'De cero a club', 'Escudo, colores, tipografía y plantillas editables para toda la temporada. También inscripciones, alianzas y patrocinadores.', ['Escudo y variantes', 'Paleta y tipografía', 'Kit de plantillas', 'Banners para Discord y redes']],
+  ['animacion', '07', 'Animación y video', 'Que se mueva', 'Intros de escudo, matchdays animados, campeones en video y recopilatorios para TikTok, Reels y Discord.', ['Intro de escudo', 'Campeón animado', 'Reels y recopilatorios']],
+];
+const SERVICES = ['Marca completa', 'Matchday', 'Resultados', 'Campeones', 'Cartas de jugador', 'Plantillas y XI', 'Tablas y torneos', 'Animación y video', 'App del club (HQ)'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const who = f => WHO[f.split('__')[1].split('_')[0]] || '';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Abanico del héroe
+const FANA = [-34, -17, 0, 17, 34];
+$('fan').innerHTML = DATA.fan.map((f, i) => `<img src="img/w/${f}.jpg" alt="" style="z-index:${10 - Math.abs(i - 2)};transform:rotate(${FANA[i]}deg) scale(${i === 2 ? 1.06 : 1 - Math.abs(i - 2) * .05});transition-delay:${Math.abs(i - 2) * 90}ms">`).join('');
+
+// Franja de clubes
+const clubs = ['GMZ League', 'VIP Team', 'IESA Chile', 'Ñublense Esports', 'Odyssey Esports', 'Tu club'].map(c => `<span>${c}</span><i></i>`).join('');
+$('mq').innerHTML = clubs + clubs; $('mq').insertAdjacentHTML('afterend', `<div aria-hidden="true">${clubs + clubs}</div>`);
+
+// Segmentos con galería
+const all = [];
+$('segs').innerHTML = SEGS.map(([key, n, tag, h, p, inc], si) => {
+  const items = DATA.gal[key].map(f => { all.push(f); const [w, hh] = DATA.size[f]; return `<button type="button" data-i="${all.length - 1}" aria-label="Ampliar trabajo de ${esc(who(f))}"><img src="img/w/${f}.jpg" width="${w}" height="${hh}" alt="Trabajo de ${esc(who(f))}" loading="lazy"><span class="who">${esc(who(f))}</span></button>`; }).join('');
+  const odyssey = key === 'marca' ? `<button type="button" data-i="odyssey" aria-label="Escudo de Odyssey Esports"><div class="logo-tile"><img src="img/odyssey-logo.png" alt="Escudo de Odyssey Esports"></div><span class="who">Odyssey Esports</span></button>` : '';
+  const vids = key === 'animacion' ? `<div class="vids"><video src="video/reel_9x16.mp4" muted playsinline loop controls preload="none" poster="img/w/matchday__vip_016.jpg" data-auto></video><div><p class="lead">Este reel también es nuestro: animado cuadro por cuadro con texturas, cortes al ritmo y versiones para cada red. Abajo, portadas de animaciones publicadas por los clubes.</p></div></div>` : '';
+  return `<section class="band${si % 2 ? ' alt' : ''}" id="seg-${key}"><div class="wrap">
+    <div class="seg-head"><div><span class="tag"><b>${n}</b><span>${tag}</span></span><h2>${h}<span class="dot"></span></h2></div>
+      <div><p class="lead">${p}</p><ul class="inc">${inc.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
+    ${vids}<div class="gal" tabindex="0">${odyssey}${items}</div>
+    <div class="galnav"><button type="button" data-g="-1" aria-label="Anterior">←</button><button type="button" data-g="1" aria-label="Siguiente">→</button></div>
+  </div></section>`;
+}).join('');
+
+// Visor
+let cur = 0;
+const open = i => { cur = (i + all.length) % all.length; const f = all[cur]; $('lbimg').src = `img/w/${f}.jpg`; $('lbimg').alt = 'Trabajo de ' + who(f); $('lbcap').textContent = who(f) + ' · ' + (cur + 1) + ' / ' + all.length; $('lb').classList.add('on'); $('lb').querySelector('.x').focus(); };
+const close = () => $('lb').classList.remove('on');
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (t && t.dataset.i !== undefined) { if (t.dataset.i === 'odyssey') return; open(+t.dataset.i); return; }
+  if (t && t.dataset.g) { const g = t.closest('.wrap').querySelector('.gal'); g.scrollBy({ left: +t.dataset.g * g.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }); return; }
+  if (e.target.closest('#lb')) { if (t && t.classList.contains('p')) open(cur - 1); else if (t && t.classList.contains('n')) open(cur + 1); else if (!e.target.closest('#lbimg')) close(); }
+});
+document.addEventListener('keydown', e => {
+  if ($('lb').classList.contains('on')) { if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); return; }
+  const g = e.target.closest && e.target.closest('.gal'); if (g && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); g.scrollBy({ left: (e.key === 'ArrowLeft' ? -1 : 1) * g.clientWidth * .8 }); }
+});
+
+// Reel: vertical en celular, horizontal en pantalla grande; se reproduce al verse
+const reel = $('reel'); const narrow = matchMedia('(max-width: 860px)').matches;
+reel.src = narrow ? 'video/reel_9x16.mp4' : 'video/reel_16x9.mp4'; if (narrow) reel.classList.add('v916');
+const vio = new IntersectionObserver(es => es.forEach(en => { const v = en.target; if (en.isIntersecting) { if (v.preload === 'none') v.preload = 'metadata'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .4 });
+vio.observe(reel); document.querySelectorAll('video[data-auto]').forEach(v => vio.observe(v));
+
+// Intro
+let timers = [];
+const W = id => $(id);
+function endIntro() { timers.forEach(clearTimeout); timers = []; ['w1','w2','w3','w4','w5'].forEach(i => W(i).classList.remove('on')); $('flash').style.opacity = 0; document.body.classList.remove('intro', 'nofan'); }
+function playIntro() {
+  if (reduce) { endIntro(); return; }
+  document.body.classList.add('intro', 'nofan'); window.scrollTo(0, 0);
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  ['w1','w2','w3','w4','w5'].forEach(i => W(i).classList.remove('on'));
+  at(250, () => W('w1').classList.add('on')); at(900, () => W('w2').classList.add('on')); at(1400, () => W('w3').classList.add('on'));
+  at(2350, () => ['w1','w2','w3'].forEach(i => W(i).classList.remove('on')));
+  at(2500, () => W('w4').classList.add('on')); at(3000, () => W('w5').classList.add('on'));
+  at(3900, () => { $('flash').style.opacity = .85; ['w4','w5'].forEach(i => W(i).classList.remove('on')); });
+  at(4150, () => { $('flash').style.opacity = 0; document.body.classList.remove('nofan'); });
+  at(4800, endIntro);
+}
+$('skip').addEventListener('click', endIntro);
+$('again').addEventListener('click', playIntro);
+playIntro();
+
+// Títulos: el punto rojo va pegado a la última palabra y el tamaño se ajusta para que ninguna palabra se salga de su columna
+document.querySelectorAll('h1 .dot, h2 .dot').forEach(d => {
+  const t = d.previousSibling; if (!t || t.nodeType !== 3) return;
+  const m = t.textContent.match(/(\S+)$/); if (!m) return;
+  t.textContent = t.textContent.slice(0, -m[1].length);
+  const w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.textContent = m[1]; d.before(w); w.appendChild(d);
+});
+function fitHeads() {
+  document.querySelectorAll('h1, h2').forEach(h => {
+    h.style.fontSize = '';
+    let s = parseFloat(getComputedStyle(h).fontSize), n = 0;
+    while (h.scrollWidth > h.clientWidth + 1 && s > 22 && n++ < 60) { s -= 2; h.style.fontSize = s + 'px'; }
+  });
+}
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitHeads, 120); });
+document.fonts.ready.then(fitHeads); fitHeads();
+
+// Menú con fondo al bajar
+const navEl = document.querySelector('.nav'); const onScroll = () => { navEl.classList.toggle('solid', scrollY > 40); document.body.classList.toggle('past', scrollY > innerHeight * .85); }; addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// Cotizador
+$('svc').innerHTML = SERVICES.map((s, i) => `<label><input type="checkbox" value="${s}"${i === 1 ? ' checked' : ''}>${s}</label>`).join('');
+const KEY = 'jf-cotiza';
+try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { ['club','name','pais','when','more'].forEach(k => { if (d[k] != null) $(k).value = d[k]; }); if (d.svc) $('svc').querySelectorAll('input').forEach(c => c.checked = d.svc.includes(c.value)); } } catch (e) {}
+function build() {
+  const v = k => $(k).value.trim();
+  const svc = [...$('svc').querySelectorAll('input:checked')].map(c => c.value);
+  const lines = [`Hola JF Studio, soy ${v('name') || '(tu nombre)'}${v('club') ? ', de ' + v('club') : ''} (${v('pais')}).`,
+    `Me interesa: ${svc.length ? svc.join(', ') : 'ver opciones'}.`, `¿Para cuándo? ${v('when')}.`];
+  if (v('more')) lines.push(v('more'));
+  lines.push('Vengo de su página.');
+  const text = lines.join('\n');
+  $('msg').textContent = text;
+  $('send').href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  try { localStorage.setItem(KEY, JSON.stringify({ club: v('club'), name: v('name'), pais: v('pais'), when: v('when'), more: v('more'), svc })); } catch (e) {}
+}
+$('q').addEventListener('input', build); $('q').addEventListener('change', build); $('q').addEventListener('submit', e => e.preventDefault());
+build();
+}
+</script>
+</body>
+</html>
