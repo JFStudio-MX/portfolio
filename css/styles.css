@@ -893,3 +893,13 @@ html { overflow-x: clip; }
 .chap-reel video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .chap-reel figcaption { margin-top: 8px; font-size: var(--fs-sm); color: var(--text-2); }
 @media (min-width: 700px) { .case-cards--2x2 { grid-template-columns: repeat(2, 1fr); } }
+/* Franja de clubes: sobria, solo íconos y un botón a /clubes/ */
+.clubs-strip { margin-top: clamp(40px, 6vw, 72px); padding-top: clamp(28px, 4vw, 40px); border-top: 1px solid var(--line); display: grid; gap: 22px; align-items: center; }
+.clubs-strip__head { display: grid; gap: 8px; max-width: 46ch; }
+.clubs-strip__head .body-2 { color: var(--text-2); }
+.clubs-strip__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.clubs-strip__list li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); background: var(--bg-2); font-size: var(--fs-sm); font-weight: 600; }
+.clubs-strip__list .tv-ico { font-size: 20px; color: var(--accent); }
+.clubs-strip .btn { justify-self: start; }
+@media (min-width: 700px) { .clubs-strip__list { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .clubs-strip { grid-template-columns: 4fr 6fr auto; gap: 40px; } }
