@@ -173,6 +173,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .lb .x { top: 14px; right: 14px; } .lb .p { left: 10px; top: 50%; } .lb .n { right: 10px; top: 50%; }
 .lb p { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: var(--ink2); font-size: 14px; }
 
+/* Héroe en computadora: texto a la izquierda y abanico a la derecha, sin encimarse */
+@media (min-width: 861px) {
+  .hero { --hw: min(1800px, 100vw - 2 * clamp(24px, 5vw, 96px)); align-items: center; padding: 96px 0 72px; }
+  .hcopy { width: var(--hw); max-width: none; padding: 0; }
+  .hcopy h1, .hcopy .lead, .hcopy .ctas, .hcopy .proof { max-width: calc(var(--hw) * .47); }
+  .hcopy h1 { font-size: clamp(40px, min(var(--hw) * .064, 11vh), 112px); }
+  .fan { --s: min(var(--hw) * .154, 36vh); left: calc(50% + var(--hw) * .25); top: calc(50% - var(--s) * .2); }
+  .glow { left: calc(50% + var(--hw) * .25); top: 50%; width: calc(var(--hw) * .8); }
+}
+@media (min-width: 861px) and (max-height: 720px) {
+  .hero { padding: 84px 0 56px; }
+  .hcopy h1 { margin-top: 16px !important; font-size: clamp(36px, min(var(--hw) * .064, 9.5vh), 100px); }
+  .hcopy .lead { margin-top: 14px; font-size: 16px; }
+  .hcopy .ctas { margin-top: 18px; }
+  .hcopy .proof { margin-top: 16px; }
+}
+
 @media (max-width: 860px) {
   .nav nav { display: none; }
   .hero, .fan { --s: 34vw; }
@@ -191,7 +208,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .mcta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 45; transition: opacity .5s; box-shadow: 0 12px 30px -8px rgba(0,0,0,.8); }
   .lb { padding: 64px 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .clubs div { animation: none; } html { scroll-behavior: auto; } .fan img, .stad img, .hcopy, .iw { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .clubs div { animation: none; } html { scroll-behavior: auto; } .stad img { transition: none; } .intro .stad img { transform: scale(1.04); } .fan img { transition: opacity .5s; } .hcopy { transition: opacity .7s; } .intro .hcopy, .iw { transform: none; } .iw { transition: opacity .35s; } }
 </style>
 </head>
 <body class="intro nofan">
@@ -401,24 +418,34 @@ const vio = new IntersectionObserver(es => es.forEach(en => { const v = en.targe
 vio.observe(reel); document.querySelectorAll('video[data-auto]').forEach(v => vio.observe(v));
 
 // Intro
-let timers = [];
+let timers = [], run = 0;
 const W = id => $(id);
-function endIntro() { timers.forEach(clearTimeout); timers = []; ['w1','w2','w3','w4','w5'].forEach(i => W(i).classList.remove('on')); $('flash').style.opacity = 0; document.body.classList.remove('intro', 'nofan'); }
+function endIntro() { run++; timers.forEach(clearTimeout); timers = []; ['w1','w2','w3','w4','w5'].forEach(i => W(i).classList.remove('on')); $('flash').style.opacity = 0; document.body.classList.remove('intro', 'nofan'); }
 function playIntro() {
-  if (reduce) { endIntro(); return; }
+  timers.forEach(clearTimeout); timers = [];
   document.body.classList.add('intro', 'nofan'); window.scrollTo(0, 0);
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
   ['w1','w2','w3','w4','w5'].forEach(i => W(i).classList.remove('on'));
   at(250, () => W('w1').classList.add('on')); at(900, () => W('w2').classList.add('on')); at(1400, () => W('w3').classList.add('on'));
   at(2350, () => ['w1','w2','w3'].forEach(i => W(i).classList.remove('on')));
   at(2500, () => W('w4').classList.add('on')); at(3000, () => W('w5').classList.add('on'));
-  at(3900, () => { $('flash').style.opacity = .85; ['w4','w5'].forEach(i => W(i).classList.remove('on')); });
+  at(3900, () => { if (!reduce) $('flash').style.opacity = .85; ['w4','w5'].forEach(i => W(i).classList.remove('on')); });
   at(4150, () => { $('flash').style.opacity = 0; document.body.classList.remove('nofan'); });
   at(4800, endIntro);
 }
 $('skip').addEventListener('click', endIntro);
 $('again').addEventListener('click', playIntro);
-playIntro();
+// Al entrar: la intro espera a que la pestaña esté a la vista y a que carguen el estadio y la tipografía (máximo 2.5 s)
+function startIntro() {
+  endIntro(); document.body.classList.add('intro', 'nofan'); window.scrollTo(0, 0);
+  const mine = run;
+  const seen = new Promise(ok => { const check = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', check); ok(); } }; document.addEventListener('visibilitychange', check); check(); });
+  const ready = () => Promise.race([Promise.all([document.querySelector('.stad img').decode().catch(() => {}), document.fonts.ready]), new Promise(ok => setTimeout(ok, 2500))]);
+  seen.then(ready).then(() => { if (mine === run) playIntro(); });
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('pageshow', e => { if (e.persisted) startIntro(); });
+startIntro();
 
 // Títulos: el punto rojo va pegado a la última palabra y el tamaño se ajusta para que ninguna palabra se salga de su columna
 document.querySelectorAll('h1 .dot, h2 .dot').forEach(d => {
